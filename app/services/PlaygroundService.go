@@ -87,9 +87,9 @@ func UpdatePgService(pgReq models.UpdatePgReq) models.UpdatePgResp {
 	}
 }
 
-func GetPlaygroundsByName(pgName string, pageNo int64) models.AllPgsResp {
+func GetPlaygroundsByName(pgName string, pageNo int64, pgSize int64) models.AllPgsResp {
 	var resp models.AllPgsResp
-	pgs, err := db.GetPgsByName(pgName, pageNo)
+	pgs, err := db.GetPgsByName(pgName, pageNo, pgSize)
 	if err != nil {
 		resp.Status = "ERROR"
 		resp.Message = "DB_ERROR"

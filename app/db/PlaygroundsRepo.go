@@ -93,17 +93,16 @@ func DeletePg(Id string) error {
 	return nil
 }
 
-func GetPgsByName(name string, pageNo int64) ([]models.Playground, error) {
+func GetPgsByName(name string, pageNo int64, pgSize int64) ([]models.Playground, error) {
 	var pgs []models.Playground
 	collection := dbClient.Database(dbName).Collection("playgrounds")
 
 	//page configuration
-	perPage := 10
-	skip := int64((pageNo - 1) * int64(perPage))
+	skip := int64((pageNo - 1) * int64(pgSize))
 
 	// Define options for pagination
 	findOptions := options.Find()
-	findOptions.SetLimit(int64(perPage))
+	findOptions.SetLimit(int64(pgSize))
 	findOptions.SetSkip(skip)
 
 	//regex building

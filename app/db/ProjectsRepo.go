@@ -88,17 +88,16 @@ func DeleteProject(Id string) error {
 	return nil
 }
 
-func GetProjectsByName(name string, pageNo int64) ([]models.Project, error) {
+func GetProjectsByName(name string, pageNo int64, pgSize int64) ([]models.Project, error) {
 	var projects []models.Project
 	collection := dbClient.Database(dbName).Collection("projects")
 
 	//page configuration
-	perPage := 10
-	skip := int64((pageNo - 1) * int64(perPage))
+	skip := int64((pageNo - 1) * int64(pgSize))
 
 	// Define options for pagination
 	findOptions := options.Find()
-	findOptions.SetLimit(int64(perPage))
+	findOptions.SetLimit(int64(pgSize))
 	findOptions.SetSkip(skip)
 
 	//regex building

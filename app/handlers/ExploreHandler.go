@@ -14,7 +14,7 @@ func GetProfilesByNamehandler(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"status": "ERROR", "message": err.Error()})
 		return
 	}
-	c.JSON(http.StatusAccepted, services.GetProfilesByNameService(req.Name, req.PageNo))
+	c.JSON(http.StatusAccepted, services.GetProfilesByNameService(req.Name, req.PageNo, req.PageSize))
 }
 
 func GetProjectsByNamehandler(c *gin.Context) {
@@ -23,7 +23,7 @@ func GetProjectsByNamehandler(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"status": "ERROR", "message": err.Error()})
 		return
 	}
-	c.JSON(http.StatusAccepted, services.GetProjectsByName(req.ProjName, req.PageNo))
+	c.JSON(http.StatusAccepted, services.GetProjectsByName(req.ProjName, req.PageNo, req.PageSize))
 }
 
 func GetPgsByNamehandler(c *gin.Context) {
@@ -32,7 +32,7 @@ func GetPgsByNamehandler(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"status": "ERROR", "message": err.Error()})
 		return
 	}
-	c.JSON(http.StatusAccepted, services.GetPlaygroundsByName(req.PgName, req.PageNo))
+	c.JSON(http.StatusAccepted, services.GetPlaygroundsByName(req.PgName, req.PageNo, req.PageSize))
 }
 
 func GetWbsByNamehandler(c *gin.Context) {
@@ -41,5 +41,5 @@ func GetWbsByNamehandler(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"status": "ERROR", "message": err.Error()})
 		return
 	}
-	c.JSON(http.StatusAccepted, services.GetWbsByName(req.WbName, req.PageNo))
+	c.JSON(http.StatusAccepted, services.GetWbsByName(req.WbName, req.PageNo, req.PageSize))
 }

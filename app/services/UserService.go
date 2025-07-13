@@ -5,9 +5,9 @@ import (
 	"codekar/app/models"
 )
 
-func GetProfilesByNameService(name string, pageNo int64) models.ProfilesResp {
+func GetProfilesByNameService(name string, pageNo int64, pgSize int64) models.ProfilesResp {
 	var resp models.ProfilesResp
-	profiles, err := db.GetProfilesByName(name, pageNo)
+	profiles, err := db.GetProfilesByName(name, pageNo, pgSize)
 	if err != nil {
 		resp.Status = "ERROR"
 		resp.Message = "DB_ERROR"

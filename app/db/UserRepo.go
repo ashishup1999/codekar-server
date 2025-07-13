@@ -94,17 +94,15 @@ func ValidateUser(userName string, password string) (bool, error) {
 	return false, nil
 }
 
-func GetProfilesByName(name string, pageNo int64) ([]models.UserMata, error) {
+func GetProfilesByName(name string, pageNo int64,pgSize int64) ([]models.UserMata, error) {
 	var users []models.UserMata
 	collection := dbClient.Database(dbName).Collection("users")
-
 	//page configuration
-	perPage := 10
-	skip := int64((pageNo - 1) * int64(perPage))
+	skip := int64((pageNo - 1) * int64(pgSize))
 
 	// Define options for pagination
 	findOptions := options.Find()
-	findOptions.SetLimit(int64(perPage))
+	findOptions.SetLimit(int64(pgSize))
 	findOptions.SetSkip(skip)
 
 	//regex building

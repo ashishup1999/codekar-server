@@ -96,9 +96,9 @@ func UpdateProjectService(projReq models.UpdateProjReq) models.UpdateProjResp {
 	}
 }
 
-func GetProjectsByName(projectName string, pageNo int64) models.AllProjectsResp {
+func GetProjectsByName(projectName string, pageNo int64, pgSize int64) models.AllProjectsResp {
 	var resp models.AllProjectsResp
-	projects, err := db.GetProjectsByName(projectName, pageNo)
+	projects, err := db.GetProjectsByName(projectName, pageNo, pgSize)
 	if err != nil {
 		resp.Status = "ERROR"
 		resp.Message = "DB_ERROR"
